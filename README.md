@@ -170,7 +170,7 @@ Les fichiers `.env` contiennent des informations propres à l'environnement d'ex
 
 Compte tenu des contraintes de l'hébergement, ces fichiers sont présents dans l'espace `htdocs`. Des règles de protection ont donc été ajoutées dans le fichier `.htaccess` afin d'interdire leur consultation directe depuis un navigateur.
 
-**Test de la protection :** [https://fullgas.mvne.me/.env](https://fullgas.mvne.me/.env)
+**Test de la protection :** [https://fullgas.mvne.me/.env.dev](https://fullgas.mvne.me/.env.dev)
 
 Une réponse HTTP `403 Forbidden` est renvoyée lors de cette tentative d'accès, indiquant que la consultation du fichier est interdite depuis le navigateur.
 
