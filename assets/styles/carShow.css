@@ -1,0 +1,206 @@
+/* ==================================================
+   FULLGAS — VEHICLE DETAIL PAGE (Bootstrap)
+================================================== */
+
+/* ── Page wrapper (fond noir) ─────────────────────── */
+.vehicle-page {
+    background: var(--black);
+    min-height: 100vh;
+    padding-top: var(--nav-height);
+}
+
+/* ── Breadcrumb Bootstrap (thème sombre) ───────────── */
+.vehicle-page .breadcrumb {
+    background: transparent;
+    padding: 0;
+}
+
+.vehicle-page .breadcrumb-item .vehicle-back-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 18px;
+    color: var(--white) !important;
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.vehicle-page .breadcrumb-item .vehicle-back-button:hover {
+    color: var(--black) !important;
+    background: var(--white);
+    border-color: var(--white);
+}
+
+.vehicle-page .breadcrumb-item.active {
+    color: var(--white);
+}
+
+/* ── En-tête du véhicule : label + titre + prix ───── */
+.vehicle-header .section-label {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.vehicle-header h1 {
+    color: var(--white);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -4px;
+}
+
+.vehicle-header h1 span {
+    color: var(--orange);
+}
+
+/* ── Badge infos (année, km, carburant) ───────────── */
+.vehicle-header .badge.bg-light {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--white) !important;
+}
+
+/* ── Prix de vente ─────────────────────────────────── */
+.vehicle-price strong {
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+/* ── Image principale (card-img-top Bootstrap) ─────── */
+.vehicle-main-image {
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.vehicle-gallery-lightbox {
+    display: block;
+    cursor: zoom-in;
+}
+
+.glightbox-container .gslide-image img {
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+.vehicle-main-image .card-img-top {
+    height: 480px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* ── Galerie de photos secondaires (row Bootstrap) ─── */
+.vehicle-gallery .col-3 img {
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.vehicle-gallery .col-3 img:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+/* ── Résumé latéral (card Bootstrap sticky) ─────── */
+.vehicle-summary {
+    background: var(--dark);
+    border: 1px solid var(--surface-border) !important;
+    border-radius: 4px !important;
+    color: var(--white);
+}
+
+.vehicle-summary-header h5 {
+    color: var(--white);
+}
+
+.vehicle-summary-header span {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+/* ── Liste d'infos (list-group Bootstrap) ─────────── */
+.vehicle-summary .list-group-item {
+    background: transparent !important;
+    border-color: var(--surface-border) !important;
+    color: var(--white);
+}
+
+.vehicle-contact-button:hover {
+    color: var(--black);
+    background: var(--white);
+    border-color: var(--white);
+}
+
+.vehicle-section > .d-flex h5 {
+    color: var(--white);
+}
+
+.vehicle-section > .d-flex .badge {
+    color: var(--orange) !important;
+    background: rgba(255, 90, 31, 0.12) !important;
+}
+
+/* ── Sections (specs, description, équipements) ───── */
+.vehicle-section .badge {
+    font-size: 10px;
+}
+
+/* ── Caractéristiques techniques (cards Bootstrap) ─── */
+.vehicle-spec {
+    background: var(--dark);
+    border: 1px solid var(--surface-border) !important;
+    border-radius: 4px !important;
+}
+
+/* ── Description & Équipements (card Bootstrap) ───── */
+.vehicle-description {
+    background: var(--dark);
+    border: 1px solid var(--surface-border) !important;
+    border-radius: 4px !important;
+}
+
+/* ── Responsive mobile ─────────────────────────────── */
+@media (max-width: 992px) {
+    .vehicle-header h1 {
+        letter-spacing: -2px;
+    }
+
+    .vehicle-main-image .card-img-top {
+        height: 340px;
+    }
+
+    .vehicle-gallery .col-3 img {
+        height: 90px;
+    }
+
+    .vehicle-price {
+        text-align: left;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vehicle-main-image .card-img-top {
+        height: 260px;
+    }
+
+    .vehicle-gallery .col-3 img {
+        height: 80px;
+    }
+
+    .vehicle-spec {
+        margin-bottom: 12px;
+    }
+
+    .vehicle-description.card-body {
+        padding: 24px !important;
+    }
+}

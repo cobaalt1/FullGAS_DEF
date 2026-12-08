@@ -1,0 +1,184 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ car.marque }} {{ car.modele }} | FULLGAS{% endblock %}
+
+{% block body %}
+<div class="vehicle-page">
+    <div class="container py-5">
+
+        {# Fil d'Ariane Bootstrap #}
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_garage') }}" class="vehicle-back-button">← Retour au garage</a>
+                </li>
+            </ol>
+        </nav>
+
+        {# Titre du véhicule + infos rapides + prix #}
+        <div class="vehicle-header mb-5">
+            <span class="section-label">FULLGAS COLLECTION</span>
+
+            <h1 class="display-5 fw-bold mt-2 mb-3">
+                {{ car.marque }} <span>{{ car.modele }}</span>
+            </h1>
+
+            <div class="vehicle-price">
+                <span class="text-secondary d-block mb-1">Prix de vente</span>
+                <strong class="display-6 text-white">{{ car.prix|number_format(2, ',', ' ') }} <small class="fs-5 text-secondary">€</small></strong>
+            </div>
+        </div>
+
+        {# Image principale + galerie de photos secondaires #}
+        <div class="row g-4 mb-5">
+
+            {# Colonne gauche : image principale et galerie #}
+            <div class="col-lg-8">
+
+                {# Image principale dans une card #}
+                <div class="vehicle-main-image">
+                    <a
+                        href="{{ asset(car.cover) }}"
+                        class="vehicle-gallery-lightbox"
+                        data-gallery="vehicle-{{ car.id }}"
+                        aria-label="Agrandir la photo de {{ car.marque }} {{ car.modele }}"
+                    >
+                        <img src="{{ asset(car.cover) }}" class="card-img-top" alt="{{ car.marque }} {{ car.modele }}">
+                    </a>
+                </div>
+
+                {# Galerie de photos secondaires #}
+                {% if car.carImages|length > 0 %}
+                    <div class="vehicle-gallery row g-3 mt-3">
+                        {% for image in car.carImages %}
+                            <div class="col-3">
+                                <a
+                                    href="{{ asset(image.url) }}"
+                                    class="vehicle-gallery-lightbox"
+                                    data-gallery="vehicle-{{ car.id }}"
+                                    aria-label="Agrandir une photo de {{ car.marque }} {{ car.modele }}"
+                                >
+                                    <img src="{{ asset(image.url) }}" class="img-fluid rounded-3" style="height: 120px; object-fit: cover;" alt="Photo de {{ car.marque }} {{ car.modele }}">
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            {# Colonne droite : résumé du véhicule #}
+            <div class="col-lg-4">
+
+                {# Card Bootstrap sticky #}
+                <aside class="vehicle-summary card border-0 shadow-sm">
+
+                    <div class="vehicle-summary-header p-4 pb-2">
+                        <span>INFORMATIONS</span>
+                        <h5 class="fw-bold mt-2 mb-0">À propos du véhicule</h5>
+                    </div>
+
+                    <ul class="vehicle-summary-list list-group list-group-flush mb-0">
+                        <li class="list-group-item d-flex justify-content-between px-4 border-bottom">
+                            <span class="text-secondary">Marque</span>
+                            <strong>{{ car.marque }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-4 border-bottom">
+                            <span class="text-secondary">Modèle</span>
+                            <strong>{{ car.modele }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-4 border-bottom">
+                            <span class="text-secondary">Année</span>
+                            <strong>{{ car.annee }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-4 border-bottom">
+                            <span class="text-secondary">Kilométrage</span>
+                            <strong>{{ car.km|number_format(0, ',', ' ') }} km</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-4 border-bottom">
+                            <span class="text-secondary">Carburant</span>
+                            <strong>{{ car.carburant.value|capitalize }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-4">
+                            <span class="text-secondary">Transmission</span>
+                            <strong>{{ car.transmission }}</strong>
+                        </li>
+                    </ul>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+        {# Caractéristiques techniques : cylindrée, puissance, etc. #}
+        <section class="vehicle-section mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Caractéristiques techniques</h5>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="vehicle-spec card border-0 shadow-sm h-100 text-center p-3">
+                        <div class="card-body">
+                            <span class="text-secondary small d-block mb-1">Cylindrée</span>
+                            <strong class="fs-5 text-white">{{ car.cylindre|number_format(0, ',', ' ') }} cm³</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="vehicle-spec card border-0 shadow-sm h-100 text-center p-3">
+                        <div class="card-body">
+                            <span class="text-secondary small d-block mb-1">Puissance</span>
+                            <strong class="fs-5 text-white">{{ car.puissance }} ch</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="vehicle-spec card border-0 shadow-sm h-100 text-center p-3">
+                        <div class="card-body">
+                            <span class="text-secondary small d-block mb-1">Propriétaires</span>
+                            <strong class="fs-5 text-white">{{ car.nbproprio }}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="vehicle-spec card border-0 shadow-sm h-100 text-center p-3">
+                        <div class="card-body">
+                            <span class="text-secondary small d-block mb-1">Transmission</span>
+                            <strong class="fs-5 text-white">{{ car.transmission }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# Description longue du véhicule #}
+        <section class="vehicle-section mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <h5 class="fw-bold mb-0 text-white">Description du véhicule</h5>
+            </div>
+
+            <div class="vehicle-description card border-0 shadow-sm">
+                <div class="card-body p-4 p-lg-5 text-white">
+                    {{ car.description|nl2br }}
+                </div>
+            </div>
+        </section>
+
+        {# Équipements et options #}
+        <section class="vehicle-section mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <h5 class="fw-bold mb-0 text-white">Équipements et options</h5>
+            </div>
+
+            <div class="vehicle-description card border-0 shadow-sm">
+                <div class="card-body p-4 p-lg-5 text-white">
+                    {{ car.equipement|nl2br }}
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+{% endblock %}

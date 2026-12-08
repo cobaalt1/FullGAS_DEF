@@ -1,0 +1,109 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Home | FullGAS{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        body {
+            padding-top: 0px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+    <main class="fullgas-home">
+
+        {# HERO #}
+        <section class="hero">
+            <video src="https://www.pexels.com/fr-fr/download/video/34290118/" muted autoplay loop>
+            </video>
+            <div class="container hero-content">
+
+                <h1>
+                    FIND YOUR<br>
+                    <span>FULL GAS.</span>
+                </h1>
+
+                <p>
+                    It's more than just a car.<br>
+                    It's the beginning of something new.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ path('app_garage') }}" class="btn-primary-custom">
+                        EXPLORE CARS ↗
+                    </a>
+
+                    <a href="#discover" class="btn-secondary-custom">
+                        DISCOVER MORE
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-bottom container">
+                <span>BY YOU. FOR YOU.</span>
+                <span>EST. 2026 — FULLGAS</span>
+            </div>
+        </section>
+
+
+        {# INTRODUCTION #}
+        <section class="intro-section container" id="discover">
+
+            <div class="intro-content">
+
+                <h2>
+                    A GARAGE,<br>
+                    <span>NOT A DEALERSHIP.</span>
+                </h2>
+
+                <div class="intro-description">
+                    <p>
+                        We inspect every car before listing it. Mileage, history, mechanical condition. We check everything so you don't have to guess.
+                    </p>
+
+                    <div class="intro-features">
+                        <span class="feature-item">✓ Full mechanical inspection</span><br>
+                        <span class="feature-item">✓ Verified mileage & history</span><br>
+                        <span class="feature-item">✓ Transparent pricing, no hidden fees</span><br>
+                    </div>
+                    <br>
+                    <p>
+                        No pressure sales. Just reliable used cars, listed honestly.
+                    </p>
+
+                    <a href="{{ path('app_garage') }}" class="text-link">
+                        EXPLORE OUR COLLECTION ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        {# CALL TO ACTION #}
+        <section class="cta-section">
+
+            <div class="container cta-content">
+
+                <h2>
+                    READY TO<br>
+                    <span>GO FULL GAS?</span>
+                </h2>
+
+                <p>Your next car is waiting. Find it.</p>
+
+                <a href="{{ path('app_garage') }}" class="btn-primary-custom">
+                    FIND YOUR CAR ↗
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+{% endblock %}

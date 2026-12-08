@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Garage | FullGAS{% endblock %}
+
+{% block body %}
+<div class="garage-page">
+    <div class="container py-5">
+
+        {# En-tête de page : label + titre + sous-titre #}
+        <div class="garage-header mb-5">
+            <h1 class="display-5 fw-bold mt-2 mb-3">Nos <span>véhicules.</span></h1>
+        </div>
+
+        {# Compteur de véhicules #}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="garage-count text-secondary fs-6">
+                <strong class="text-white">{{ cars|length }}</strong> véhicule{{ cars|length > 1 ? 's' : '' }} disponible{{ cars|length > 1 ? 's' : '' }}
+            </span>
+        </div>
+
+        {# Grille de cartes véhicules #}
+        {% if cars|length > 0 %}
+            <div class="row g-4">
+
+                {% for car in cars %}
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        {# Carte Bootstrap #}
+                        <article class="card car-card h-100">
+
+                            {# Image de couverture #}
+                            <div class="car-card-image">
+                                <img src="{{ asset(car.cover) }}" class="card-img-top" alt="{{ car.marque }} {{ car.modele }}">
+                            </div>
+
+                            {# Corps de la carte : marque, modèle, kilométrage, prix et lien #}
+                            <div class="card-body car-card-body d-flex flex-column">
+
+                                <h2 class="car-card-brand">{{ car.marque }}</h2>
+                                <p class="car-card-model">{{ car.modele }}</p>
+
+                                <div class="car-card-specs">
+                                    <div class="car-card-spec">
+                                        <span class="car-card-spec-label">Année</span>
+                                        <strong>{{ car.annee }}</strong>
+                                    </div>
+                                    <div class="car-card-spec">
+                                        <span class="car-card-spec-label">Carburant</span>
+                                        <strong>{{ car.carburant.value|capitalize }}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="car-card-kilometers">
+                                    <span class="car-card-kilometers-label">Kilométrage</span>
+                                    <strong class="car-card-kilometers-value">{{ car.km|number_format(0, ',', ' ') }} km</strong>
+                                </div>
+
+                                <div class="car-card-footer mt-auto">
+                                    <span class="car-card-price">{{ car.prix|number_format(2, ',', ' ') }} €</span>
+                                    <a href="{{ path('app_vehicle_show', {id: car.id}) }}" class="car-card-link">
+                                        Découvrir <span>↗</span>
+                                    </a>
+                                </article>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            {# Message si le garage est vide #}
+            <div class="garage-empty text-center py-5">
+                <h3 class="fw-bold mb-3">Aucun véhicule disponible</h3>
+                <p class="text-secondary">Notre garage ne possède pas encore de véhicules.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

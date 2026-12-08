@@ -1,0 +1,13 @@
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Rediriger les requêtes vers Symfony si le fichier n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Empêcher l'accès aux fichiers cachés
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

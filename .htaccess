@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Forcer HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://fullgas.mvne.me%{REQUEST_URI} [R=301,L]
+
+# Bloquer les fichiers cachés et sensibles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|symfony\.lock|phpunit\.dist\.xml)$">
+    Require all denied
+</FilesMatch>
+
+# Bloquer les dossiers internes de Symfony
+RewriteRule ^(bin|config|migrations|src|templates|translations|vendor|var|tests)(/|$) - [F,L]
+
+# Servir public/ comme racine web
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]

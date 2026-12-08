@@ -1,0 +1,272 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un véhicule | FULLGAS{% endblock %}
+
+{% block body %}
+<div class="vehicle-form-page">
+    <div class="form-container">
+
+        {# EN-TÊTE #}
+        <header class="vehicle-header">
+
+            <h1>Ajouter un <span>véhicule.</span></h1>
+
+            <p>
+                Complétez les informations ci-dessous pour ajouter
+                un nouveau véhicule à votre garage.
+            </p>
+        </header>
+
+        {{ form_start(form, {
+            attr: {
+                class: 'vehicle-form'
+            }
+        }) }}
+
+        {# 01 — IDENTIFICATION #}
+        <section class="vehicle-section">
+            <div class="vehicle-section-header">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>Identification</h2>
+                    <p>Les informations générales du véhicule</p>
+                </div>
+            </div>
+
+            <div class="vehicle-section-body">
+                <div class="form-grid">
+                    <div class="field">
+                        {{ form_label(form.marque, 'Marque') }}
+                        {{ form_widget(form.marque, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. BMW'
+                            }
+                        }) }}
+                        {{ form_errors(form.marque) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.modele, 'Modèle') }}
+                        {{ form_widget(form.modele, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. Série 1'
+                            }
+                        }) }}
+                        {{ form_errors(form.modele) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.annee, 'Année') }}
+                        {{ form_widget(form.annee, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 2022'
+                            }
+                        }) }}
+                        {{ form_errors(form.annee) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.transmission, 'Transmission') }}
+                        {{ form_widget(form.transmission, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. Automatique'
+                            }
+                        }) }}
+                        {{ form_errors(form.transmission) }}
+                    </div>
+
+                    <div class="field field-full">
+                        {{ form_label(form.carburant, 'Carburant') }}
+                        {{ form_widget(form.carburant, {
+                            attr: {
+                                class: 'field-control field-select'
+                            }
+                        }) }}
+                        {{ form_errors(form.carburant) }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# 02 — MOTORISATION #}
+        <section class="vehicle-section">
+            <div class="vehicle-section-header">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>Motorisation</h2>
+                    <p>Les caractéristiques techniques</p>
+                </div>
+            </div>
+
+            <div class="vehicle-section-body">
+                <div class="form-grid">
+                    <div class="field">
+                        {{ form_label(form.km, 'Kilométrage') }}
+                        {{ form_widget(form.km, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 45000'
+                            }
+                        }) }}
+                        {{ form_errors(form.km) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.nbproprio, 'Nombre de propriétaires') }}
+                        {{ form_widget(form.nbproprio, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 2'
+                            }
+                        }) }}
+                        {{ form_errors(form.nbproprio) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.cylindre, 'Cylindrée (cm³)') }}
+                        {{ form_widget(form.cylindre, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 1995'
+                            }
+                        }) }}
+                        {{ form_errors(form.cylindre) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.puissance, 'Puissance (ch)') }}
+                        {{ form_widget(form.puissance, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 150'
+                            }
+                        }) }}
+                        {{ form_errors(form.puissance) }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# 03 — PRIX ET COUVERTURE #}
+        <section class="vehicle-section">
+            <div class="vehicle-section-header">
+                <span class="section-number">03</span>
+                <div>
+                    <h2>Prix et couverture</h2>
+                    <p>Les informations commerciales du véhicule</p>
+                </div>
+            </div>
+
+            <div class="vehicle-section-body">
+                <div class="form-grid">
+                    <div class="field">
+                        {{ form_label(form.prix, 'Prix (€)') }}
+                        {{ form_widget(form.prix, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'Ex. 24990.00'
+                            }
+                        }) }}
+                        {{ form_errors(form.prix) }}
+                    </div>
+
+                    <div class="field">
+                        {{ form_label(form.cover, 'Image de couverture (URL)') }}
+                        {{ form_widget(form.cover, {
+                            attr: {
+                                class: 'field-control',
+                                placeholder: 'https://...'
+                            }
+                        }) }}
+                        {{ form_errors(form.cover) }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# 04 — DESCRIPTION #}
+        <section class="vehicle-section">
+            <div class="vehicle-section-header">
+                <span class="section-number">04</span>
+                <div>
+                    <h2>Description</h2>
+                    <p>Présentez le véhicule et ses équipements</p>
+                </div>
+            </div>
+
+            <div class="vehicle-section-body">
+                <div class="form-grid">
+                    <div class="field field-full">
+                        {{ form_label(form.description, 'Description du véhicule') }}
+                        {{ form_widget(form.description, {
+                            attr: {
+                                class: 'field-control field-textarea',
+                                placeholder: 'Présentez le véhicule, son état et ses particularités...'
+                            }
+                        }) }}
+                        {{ form_errors(form.description) }}
+                    </div>
+
+                    <div class="field field-full">
+                        {{ form_label(form.equipement, 'Équipements') }}
+                        {{ form_widget(form.equipement, {
+                            attr: {
+                                class: 'field-control field-textarea',
+                                placeholder: 'Listez les équipements et options du véhicule...'
+                            }
+                        }) }}
+                        {{ form_errors(form.equipement) }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# 05 — GALERIE PHOTOS #}
+        <section class="vehicle-section">
+            <div class="vehicle-section-header">
+                <span class="section-number">05</span>
+                <div>
+                    <h2>Galerie photographique</h2>
+                    <p>Ajoutez des photographies supplémentaires</p>
+                </div>
+            </div>
+
+            <div class="vehicle-section-body">
+                {{ form_errors(form.carImages) }}
+
+                <div
+                    id="car-images-collection"
+                    data-prototype="{{ form_widget(form.carImages.vars.prototype)|e('html_attr') }}"
+                    data-index="{{ form.carImages|length }}"
+                ></div>
+
+                <button type="button" id="add-image" class="btn-add-image">
+                    <span>＋</span>
+                    Ajouter une photographie
+                </button>
+            </div>
+        </section>
+
+        {# ACTIONS #}
+        <div class="vehicle-form-actions">
+            <span class="form-note">
+                Vérifiez les informations avant publication.
+            </span>
+
+            <button type="submit" class="btn-submit">
+                Publier le véhicule
+                <span>→</span>
+            </button>
+        </div>
+
+        {{ form_widget(form._token) }}
+        {{ form_end(form, {'render_rest': false}) }}
+
+    </div>
+</div>
+{% endblock %}
